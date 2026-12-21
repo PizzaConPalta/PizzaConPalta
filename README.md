@@ -15,6 +15,18 @@ Ayudo a empresas a pasar de "queremos usar IA" a una solución concreta: levanto
 
 ## Proyectos
 
+### Plataforma de análisis de audio para call centers
+
+Arquitectura de referencia para convertir las llamadas de un call center en información útil para los equipos, sin escuchar cada grabación y con control sobre quién accede a qué.
+
+![Arquitectura simplificada de la plataforma de análisis de audio para call centers](assets/audio-callcenter.svg)
+
+- **Procesamiento en batch:** las llamadas de Asterisk PBX se procesan por lotes. WhisperX transcribe el audio y un LLM analiza el texto.
+- **Local primero, con overflow:** el análisis corre en modelos locales y, si la capacidad no alcanza, el excedente pasa a modelos externos por API.
+- **Gobernanza:** los usuarios se organizan en equipos. Los jefes revisan el feedback del sistema, los administradores gestionan usuarios y revisan los logs, y los auditores solo ven el historial de accesos.
+
+*Diseño simplificado, sin datos de clientes.*
+
 ### Agente de atención al cliente por WhatsApp
 
 Proyecto de título (2025), en equipo con Vicente Baranda, para **La Vulca Boulder**, un gimnasio de escalada. Los dueños estimaban unos 30 mensajes diarios sobre clases y horarios, y responderlos podía tomarles más de un día.
